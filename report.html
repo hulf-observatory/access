@@ -70,6 +70,8 @@ maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);   // the style r
 
 const P = new URLSearchParams(location.search);
 const el = document.getElementById("report");
+// name and ward come from the link: shown as plain text only, never as page code
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (m) => m == null ? null : m < 1 ? "&lt;1 min" : Math.round(m) + " min";
 const pct = (v) => v == null ? "–" : Math.round(v * 100) + "%";
 // a walking-conditions row: bold value + lighter descriptor text (value vs text)
@@ -126,8 +128,8 @@ const BAND = 15, BI = 2;   // same 15-minute band as the card
 
   el.innerHTML = `
     <div class="kicker">Walking access report</div>
-    <h1>${name}</h1>
-    <div class="loc">${catLabel}${where}${lat.toFixed(4)}, ${lng.toFixed(4)} · generated ${today}</div>
+    <h1>${esc(name)}</h1>
+    <div class="loc">${catLabel}${esc(where)}${lat.toFixed(4)}, ${lng.toFixed(4)} · generated ${today}</div>
     <div id="rmap"></div>
     <div class="maplegend">
       <span><i class="l5"></i>5 min</span><span><i class="l10"></i>10 min</span><span><i class="l15"></i>15 min</span>
