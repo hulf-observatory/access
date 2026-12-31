@@ -59,12 +59,16 @@
   <div class="spacer"></div>
 
   <div class="topact">
-    <button id="btn-about" class="btn-plain" title="About this map">About</button>
     <button id="btn-share" title="Copy a link to this view" aria-label="Copy a link to this view">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5 L15.4 17.5"></path><path d="M15.4 6.5 L8.6 10.5"></path></svg>
+      <span class="btn-lab">Share</span>
       <span class="share-msg" hidden></span>
     </button>
-    <button id="btn-reset" title="Reset section" aria-label="Reset section">↻</button>
+    <button id="btn-reset" class="btn-plain" title="Start again">Start again</button>
+    <details class="top-menu"><summary>Menu</summary><nav>
+      <button id="btn-about" type="button">About this map</button>
+      <a href="https://hyderabad.urbanobservatory.in/">Observatory home</a><a href="https://hyderabad.urbanobservatory.in/live/">Live</a><a href="https://hyderabad.urbanobservatory.in/maps/">Layers</a><a href="https://hyderabad.urbanobservatory.in/tools/">Tools</a><a href="https://hyderabad.urbanobservatory.in/stories/">Stories</a><a href="https://hyderabad.urbanobservatory.in/contribute/">Contribute</a><a href="https://hyderabad.urbanobservatory.in/data/">Data sources</a><a href="https://hyderabad.urbanobservatory.in/about">About the Observatory</a>
+    </nav></details>
     <button id="btn-menu" class="m-only" title="Menu" aria-label="Menu">⋯</button>
     <div id="m-menu" class="m-only" hidden>
       <button type="button" id="m-about">About</button>
@@ -166,7 +170,11 @@
       </svg>
     </div>
     <div class="start-actions">
+      <h1 class="start-h">How far can you walk from here?</h1>
+      <p class="start-lead">Pick a spot. The map shows how far you can walk in 5, 10 and 15 minutes, and the bus stops, schools, parks and public toilets you can reach.</p>
       <button class="start-btn start-btn--primary" data-start="browse">Explore the map</button>
+      <button class="start-btn" data-start="near">Use my location</button>
+      <button class="start-btn" data-start="search">Type my area</button>
     </div>
     <div class="start-loading" hidden>
       <div class="start-row"><span class="start-step">Loading</span><span class="start-pct">0%</span></div>
@@ -372,5 +380,6 @@
 
 <script src="vendor/maplibre-gl.js"></script>
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/walk-anim.js"></script>
 </body>
 </html>

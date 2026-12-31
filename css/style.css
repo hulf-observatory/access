@@ -795,3 +795,69 @@ body[data-view="maps"] .lg-range { display: none !important; }
   body[data-view="transit"] #sheet-controls #road-viz { display: none; }
   .lg-dots { max-width: 200px; }
 }
+
+/* ---- Simpler layout (Dec 2026) -------------------------------------------------------------------------
+   One bar instead of two, an opening card that says what the map is for and offers three ways in, bigger
+   text and buttons, the legend folded until asked for. These rules sit last and adjust the ones above. */
+:root { --fs-body: 16px; --fs-meta: 13.5px; --fs-card: 21px; --fs-eyebrow: 12.5px; --w-lg: 410px; --w-sm: 330px; --ctl-h: 44px; }
+
+/* one bar: the observatory links move under Menu */
+header.obs-header { display: none; }   /* stronger than css/obs-header.css, which loads later */
+.top-menu { position: relative; }
+.top-menu > summary { list-style: none; display: inline-flex; align-items: center; height: var(--ctl-h); padding: 0 16px; border: 1px solid var(--border);
+  border-radius: var(--r-ctl); background: var(--surface); cursor: pointer; font-size: 15px; }
+.top-menu > summary::-webkit-details-marker { display: none; }
+.top-menu[open] > summary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.top-menu nav { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 230px; padding: 6px; display: grid; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.top-menu nav a { padding: 11px 12px; font-size: 16px; color: var(--text-2); text-decoration: none; border-radius: var(--r-ctl); }
+.top-menu nav button { all: unset; cursor: pointer; padding: 11px 12px; font-size: 16px; color: var(--ink); font-weight: 600; border-radius: var(--r-ctl); border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.top-menu nav #btn-about { display: block; }   /* the phone rules above hide the old About button */
+.top-menu nav button:hover { background: var(--surface-2); }
+.top-menu nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+/* top bar */
+.nav button { font-family: var(--font-ui); text-transform: none; letter-spacing: 0; font-size: 15.5px; padding: 10px 14px; white-space: nowrap; }
+#topbar { gap: 10px; }
+.topact { flex: none; }
+.topact button { height: var(--ctl-h); }
+.topact .btn-plain, #btn-share { width: auto; padding: 0 16px; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.btn-lab { font-size: 15px; }
+
+/* first card */
+.start-graphic { max-height: 250px; overflow: hidden; }
+.start-actions { display: grid; gap: 10px; padding: 20px 24px 0; }
+.start-actions[hidden] { display: none; }
+.start-h { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.start-lead { margin: 0 0 6px; font-size: 17px; line-height: 1.45; color: var(--text-2); }
+.start-btn { height: 54px; font-size: 17px; }
+
+/* controls on the map */
+.dd-btn { height: 46px; padding: 0 16px; }
+#search-input { width: 240px; }
+#legend-toggle { min-height: 46px; font-size: 15.5px; text-transform: none; letter-spacing: 0; font-family: var(--font-ui); font-weight: 600; color: var(--ink); }
+.lg-bandtitle { font-size: 12.5px; }
+.maplibregl-ctrl-group button { width: 40px !important; height: 40px !important; }
+
+/* the card */
+#panel .eyebrow { font-size: 12.5px; }
+.badge, .chip, .src { font-size: 13px; }
+.kpi .v small, .bignum small { font-size: 14px; }
+#scroll-cue, #scroll-cue-top { font-size: 15px; min-height: 40px; }
+
+@media (max-width: 767px) {
+  .nav button { font-size: 13.5px; padding: 10px 4px; letter-spacing: 0; }
+  .btn-lab, #btn-reset { display: none; }
+  .start-h { font-size: 22px; }
+  .start-lead { font-size: 16px; }
+  .start-graphic { max-height: 170px; }
+}
+
+/* the phone-only "more" button is not needed: About sits under Menu, Share has its own button */
+#btn-menu, #m-menu { display: none !important; }
+
+/* fewer things on the map: the area picker belongs to City; with a spot pinned the street and layer menus step back */
+body:not([data-view="maps"]) #crumb { display: none !important; }
+body.spot-pinned #ctrlpanel, body.spot-pinned #legend { display: none; }
+/* the same on a phone (its own Legend pill and the menus in the card), and no "zoom in" notice over a pinned walk area */
+body.spot-pinned #m-legend-pill, body.spot-pinned #sheet-controls, body.spot-pinned #zoom-hint { display: none !important; }

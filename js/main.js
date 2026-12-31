@@ -268,7 +268,7 @@ new ResizeObserver(syncCue).observe(panelBody);
 cue.onclick = () => panelBody.scrollBy({ top: panelBody.clientHeight * 0.7, behavior: "smooth" });
 cueTop.onclick = () => panelBody.scrollTo({ top: 0, behavior: "smooth" });
 
-// legend: open by default on desktop, a collapsed chip on phones
+// legend: folded until asked for, on every screen
 const legendBox = document.getElementById("legend");
 const legendToggle = document.getElementById("legend-toggle");
 const syncLegend = () => {
@@ -276,7 +276,7 @@ const syncLegend = () => {
   legendToggle.querySelector(".lg-chev").textContent = c ? "▴" : "▾";
   legendToggle.setAttribute("aria-expanded", String(!c));
 };
-legendBox.classList.toggle("collapsed", mq.matches);
+legendBox.classList.add("collapsed");
 syncLegend();
 legendToggle.onclick = () => { legendBox.classList.toggle("collapsed"); syncLegend(); };
 
