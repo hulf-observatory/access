@@ -28,11 +28,13 @@ python3 dev-server.py --data <folder with endpoints.json + data/>
 
 ## Updating the data
 
-From the folder holding `endpoints.json` and `data/` (one SSH connection; port 22 is rate-limited):
+From the folder holding `endpoints.json` and `data/` (one SSH connection; port 22 is rate-limited).
+`<server>` is the collection server's login and address, kept in the private runbook
+(`observatory-work/server/README.md`), not here:
 
 ```bash
-rsync -aL --partial endpoints.json data obs@13.140.59.105:/srv/obs/www/access/
-ssh obs@13.140.59.105 'cd /srv/obs/www/access && find . \( -name "*.json" -o -name "*.geojson" \) -newer endpoints.json.gz -exec gzip -kf9 {} +'
+rsync -aL --partial endpoints.json data <server>:/srv/obs/www/access/
+ssh <server> 'cd /srv/obs/www/access && find . \( -name "*.json" -o -name "*.geojson" \) -newer endpoints.json.gz -exec gzip -kf9 {} +'
 ```
 
 The `.gz` copies sit beside each JSON file and nginx serves them (`gzip_static`).
