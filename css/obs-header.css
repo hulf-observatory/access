@@ -16,7 +16,7 @@
 .obs-nav a { display: flex; align-items: center; padding-top: 2px; font: 400 15px/1 'Lato', 'Helvetica Neue', Arial, sans-serif;
   color: #374151; border-bottom: 2px solid transparent; white-space: nowrap; }
 .obs-nav a:hover { color: #111827; }
-.obs-burger { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: #111827; cursor: pointer; padding: 0; }
+.obs-burger { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #111827; cursor: pointer; padding: 0; }
 .obs-burger span { display: block; width: 20px; height: 1.5px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
 .obs-menu { position: absolute; right: 16px; top: 60px; min-width: 200px; background: #fff; border: 1px solid #E5E7EB;
   border-radius: 4px; padding: 6px; display: grid; }
@@ -33,5 +33,5 @@
 .obs-live-bar { margin-left: auto; font: 700 14px/1 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #111827; white-space: nowrap; flex: none; }
 .obs-header .obs-live-bar + .obs-burger { margin-left: -4px; }
 @media (min-width: 1024px) { .obs-live-bar { display: none; } }
-@media (max-width: 420px) { .obs-word { font-size: 10.5px; letter-spacing: .08em; } .obs-logo { width: 28px; height: 28px; }
+@media (max-width: 420px) { .obs-word { font-size: 12px; letter-spacing: .08em; } .obs-logo { width: 28px; height: 28px; }
   .obs-brand { gap: 8px; } .obs-header { gap: 8px; } .obs-live-bar { font-size: 13.5px; } }
