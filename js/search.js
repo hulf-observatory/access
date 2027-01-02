@@ -28,6 +28,7 @@ export function initSearch(map) {
     else results.classList.add("hidden");
   };
 
+  const note = (t) => { const d = document.createElement("div"); d.className = "none"; d.textContent = t; results.replaceChildren(d); };
   input.addEventListener("input", () => {
     clearTimeout(timer);
     const q = input.value.trim();
@@ -41,6 +42,8 @@ export function initSearch(map) {
         for (const h of hits) {
           const div = document.createElement("div");
           div.textContent = h.display_name.split(",").slice(0, 3).join(", ");
+          div.tabIndex = 0; div.setAttribute("role", "button");
+          div.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); div.click(); } };
           div.onclick = () => {
             map.flyTo({ center: [+h.lon, +h.lat], zoom: 15.5 });
             results.classList.add("hidden");
@@ -48,8 +51,9 @@ export function initSearch(map) {
           };
           results.appendChild(div);
         }
-        results.classList.toggle("hidden", !hits.length);
-      } catch { results.classList.add("hidden"); }
+        if (!hits.length) note("No place found. Try an area or a landmark.");
+        results.classList.remove("hidden");
+      } catch { note("Search is not working just now. Try again."); results.classList.remove("hidden"); }
     }, 450);
   });
   document.addEventListener("click", (e) => {

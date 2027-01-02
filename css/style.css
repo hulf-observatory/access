@@ -814,6 +814,9 @@ header.obs-header { display: none; }   /* stronger than css/obs-header.css, whic
 .top-menu nav button { all: unset; cursor: pointer; padding: 11px 12px; font-size: 16px; color: var(--ink); font-weight: 600; border-radius: var(--r-ctl); border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .top-menu nav #btn-about { display: block; }   /* the phone rules above hide the old About button */
 .top-menu nav button:hover { background: var(--surface-2); }
+.top-menu nav a.sub { padding: 8px 12px 8px 26px; font-size: 14.5px; }
+.top-menu nav a[aria-current] { color: var(--ink); font-weight: 700; }
+#search-results .none { padding: 10px 12px; color: var(--muted); font-size: 14px; cursor: default; }
 .top-menu nav a:hover { background: var(--surface-2); color: var(--ink); }
 
 /* top bar */

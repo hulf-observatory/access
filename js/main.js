@@ -41,7 +41,18 @@ const randomSpot = () => {
 // whole 15-minute range fits on screen with room around it
 const EXPLORE_ZOOM = matchMedia("(max-width: 768px)").matches ? 13.7 : 14.1;
 if (!hash.center) { START.center = randomSpot(); START.zoom = EXPLORE_ZOOM; }
-const map = await initMap(hash);
+let map;
+try { map = await initMap(hash); }
+catch (err) {
+  // the map's address list or base map did not load: say so, in place of a blank screen
+  const box = document.createElement("div");
+  box.setAttribute("role", "alert");
+  box.style.cssText = "position:absolute;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;background:#fff;z-index:5;font-size:16px";
+  box.innerHTML = '<p style="margin:0">The map did not load. Check your connection and try again.</p><p style="margin:0"><a href="">Try again</a></p>';
+  document.getElementById("map-wrap").append(box);
+  document.querySelector(".welcome, #welcome, #intro")?.remove();
+  throw err;
+}
 window._map = map;   // debug/console access
 
 // wake the renderer whenever the container or tab visibility changes —

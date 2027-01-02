@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Accessibility Atlas · Hyderabad</title>
+<title>Accessibility Atlas · Hyderabad Urban Observatory</title>
+<meta name="description" content="How far can you walk in 5, 10 and 15 minutes from any spot in Hyderabad, and which bus stops, schools, parks and public toilets you can reach.">
 <link rel="stylesheet" href="vendor/fonts/outfit.css">
 <link rel="stylesheet" href="vendor/fonts/archivo.css">
 <link href="vendor/maplibre-gl.css" rel="stylesheet">
@@ -37,14 +38,12 @@
 <!-- ============================ TOP BAR ============================ -->
 <header id="topbar" class="blueprint">
   <div class="brand">
-    <a class="brand-logo" href="https://hyderabad.urbanobservatory.in" target="_blank"
-       rel="noopener" title="Hyderabad Urban Observatory">
+    <a class="brand-logo" href="https://hyderabad.urbanobservatory.in/" title="Hyderabad Urban Observatory">
       <svg viewBox="0 0 100 100" aria-hidden="true"><defs><rect id="bH1" x="2" y="26" width="96" height="16" rx="6"/><rect id="bH2" x="2" y="58" width="96" height="16" rx="6"/><rect id="bV1" x="28" y="2" width="16" height="96" rx="6" transform="rotate(18 36 50)"/><rect id="bV2" x="56" y="2" width="16" height="96" rx="6" transform="rotate(18 64 50)"/><mask id="cH1"><rect width="100" height="100" fill="white"/><use href="#bV1" fill="black" stroke="black" stroke-width="4"/></mask><mask id="cV2"><rect width="100" height="100" fill="white"/><use href="#bH1" fill="black" stroke="black" stroke-width="4"/></mask><mask id="cH2"><rect width="100" height="100" fill="white"/><use href="#bV2" fill="black" stroke="black" stroke-width="4"/></mask><mask id="cV1"><rect width="100" height="100" fill="white"/><use href="#bH2" fill="black" stroke="black" stroke-width="4"/></mask></defs><g fill="#FFFFFF" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#bH1" mask="url(#cH1)"/><use href="#bV2" mask="url(#cV2)"/><use href="#bH2" mask="url(#cH2)"/><use href="#bV1" mask="url(#cV1)"/></g></svg>
     </a>
     <span class="brand-txt">
       <button class="brand-wm" id="brandHome" title="Street">Accessibility Atlas</button>
-      <a class="brand-sub" href="https://hyderabad.urbanobservatory.in" target="_blank"
-         rel="noopener">Hyderabad Urban Observatory</a>
+      <a class="brand-sub" href="https://hyderabad.urbanobservatory.in/">Hyderabad Urban Observatory</a>
     </span>
   </div>
 
@@ -67,7 +66,7 @@
     <button id="btn-reset" class="btn-plain" title="Start again">Start again</button>
     <details class="top-menu"><summary>Menu</summary><nav>
       <button id="btn-about" type="button">About this map</button>
-      <a href="https://hyderabad.urbanobservatory.in/">Observatory home</a><a href="https://hyderabad.urbanobservatory.in/live/">Live</a><a href="https://hyderabad.urbanobservatory.in/maps/">Layers</a><a href="https://hyderabad.urbanobservatory.in/tools/">Tools</a><a href="https://hyderabad.urbanobservatory.in/stories/">Stories</a><a href="https://hyderabad.urbanobservatory.in/contribute/">Contribute</a><a href="https://hyderabad.urbanobservatory.in/data/">Data access</a><a href="https://hyderabad.urbanobservatory.in/about">About the Observatory</a>
+      <a href="https://hyderabad.urbanobservatory.in/">Observatory home</a><a href="https://hyderabad.urbanobservatory.in/live/">Live</a><a href="https://hyderabad.urbanobservatory.in/maps/">Layers</a><a href="https://hyderabad.urbanobservatory.in/tools/">Tools</a><a class="sub" href="https://hyderabad.urbanobservatory.in/lakes/">Lake Atlas</a><a class="sub" href="https://hyderabad.urbanobservatory.in/access/" aria-current="page">Accessibility Atlas</a><a class="sub" href="https://hyderabad.urbanobservatory.in/timeline/">City Timeline</a><a href="https://hyderabad.urbanobservatory.in/stories/">Stories</a><a href="https://hyderabad.urbanobservatory.in/contribute/">Contribute</a><a href="https://hyderabad.urbanobservatory.in/data/">Data access</a><a href="https://hyderabad.urbanobservatory.in/about">About the Observatory</a>
     </nav></details>
     <button id="btn-menu" class="m-only" title="Menu" aria-label="Menu">⋯</button>
     <div id="m-menu" class="m-only" hidden>
@@ -151,7 +150,7 @@
         <button id="search-toggle" title="Search a place" aria-label="Search a place">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20 L16 16"></path></svg>
         </button>
-        <input id="search-input" type="search" placeholder="Search a place" autocomplete="off">
+        <input id="search-input" type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off">
         <div id="search-results" class="hidden"></div>
       </div>
     </div>
@@ -170,7 +169,7 @@
       </svg>
     </div>
     <div class="start-actions">
-      <h1 class="start-h">How far can you walk from here?</h1>
+      <h2 class="start-h">How far can you walk from here?</h2>
       <p class="start-lead">Pick a spot. The map shows how far you can walk in 5, 10 and 15 minutes, and the bus stops, schools, parks and public toilets you can reach.</p>
       <button class="start-btn start-btn--primary" data-start="browse">Explore the map</button>
       <button class="start-btn" data-start="near">Use my location</button>
