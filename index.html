@@ -58,20 +58,20 @@
   <div class="spacer"></div>
 
   <div class="topact">
-    <button id="btn-share" title="Copy a link to this view" aria-label="Copy a link to this view">
+    <button id="btn-share" title="Share" aria-label="Share">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5 L15.4 17.5"></path><path d="M15.4 6.5 L8.6 10.5"></path></svg>
       <span class="btn-lab">Share</span>
       <span class="share-msg" hidden></span>
     </button>
     <button id="btn-reset" class="btn-plain" title="Start again">Start again</button>
     <details class="top-menu"><summary>Menu</summary><nav>
-      <button id="btn-about" type="button">About this map</button>
+      <button id="btn-about" type="button">About</button>
       <a href="https://hyderabad.urbanobservatory.in/">Observatory home</a><a href="https://hyderabad.urbanobservatory.in/live/">Live</a><a href="https://hyderabad.urbanobservatory.in/maps/">Layers</a><a href="https://hyderabad.urbanobservatory.in/tools/">Tools</a><a class="sub" href="https://hyderabad.urbanobservatory.in/lakes/">Lake Atlas</a><a class="sub" href="https://hyderabad.urbanobservatory.in/access/" aria-current="page">Accessibility Atlas</a><a class="sub" href="https://hyderabad.urbanobservatory.in/timeline/">City Timeline</a><a href="https://hyderabad.urbanobservatory.in/stories/">Stories</a><a href="https://hyderabad.urbanobservatory.in/contribute/">Contribute</a><a href="https://hyderabad.urbanobservatory.in/data/">Data access</a><a href="https://hyderabad.urbanobservatory.in/about">About the Observatory</a>
     </nav></details>
     <button id="btn-menu" class="m-only" title="Menu" aria-label="Menu">⋯</button>
     <div id="m-menu" class="m-only" hidden>
       <button type="button" id="m-about">About</button>
-      <button type="button" id="m-share">Share this view</button>
+      <button type="button" id="m-share">Share</button>
     </div>
   </div>
 </header>
@@ -82,7 +82,7 @@
     <div id="map"></div>
     <!-- phone only: crosshair, search, legend pill, pin -->
     <div id="m-crosshair" class="m-only" hidden aria-hidden="true"></div>
-    <button id="m-search" class="m-only m-fab" title="Search a place or area" aria-label="Search a place or area">
+    <button id="m-search" class="m-only m-fab" title="Search a place" aria-label="Search a place">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20 L16 16"></path></svg>
     </button>
     <button id="m-legend-pill" class="m-only m-pill" type="button">Legend <span class="dd-caret">▾</span></button>
@@ -171,7 +171,7 @@
     <div class="start-actions">
       <h2 class="start-h">How far can you walk from here?</h2>
       <p class="start-lead">Pick a spot. The map shows how far you can walk in 5, 10 and 15 minutes, and the bus stops, schools, parks and public toilets you can reach.</p>
-      <button class="start-btn start-btn--primary" data-start="browse">Explore the map</button>
+      <button class="start-btn start-btn--primary" data-start="browse">Open the map</button>
       <button class="start-btn" data-start="near">Use my location</button>
       <button class="start-btn" data-start="search">Type my area</button>
     </div>
@@ -191,7 +191,7 @@
         serve it.</p>
       <p class="hint">Route lines are drawn onto the road network automatically and can wander on long
         routes. The open GTFS timetables behind them have gaps and errors of their own.</p>
-      <button type="button" class="start-btn start-btn--primary">Explore</button>
+      <button type="button" class="start-btn start-btn--primary">Open</button>
     </div>
   </div>
 
@@ -216,7 +216,7 @@
       <p><span class="tab-long">Pick a corporation, then a ward, from the breadcrumb at the bottom left, or click an
         area on the map.</span><span class="tab-short">Pick a corporation, then a ward, from search, or tap an
         area on the map.</span> The card shows how much of it is within a short walk of each amenity.</p>
-      <button type="button" class="start-btn start-btn--primary">Explore</button>
+      <button type="button" class="start-btn start-btn--primary">Open</button>
     </div>
   </div>
 
@@ -230,7 +230,7 @@
   </div>
   <div id="m-picker" class="m-only" hidden>
     <div class="m-picker-head">
-      <input type="search" placeholder="Search a place, or browse below" autocomplete="off" aria-label="Search a place or area">
+      <input type="search" placeholder="Search a place, or browse below" autocomplete="off" aria-label="Search a place">
       <button type="button" class="m-x" data-close aria-label="Close">✕</button>
     </div>
     <div class="m-plist"></div>
